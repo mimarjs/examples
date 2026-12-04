@@ -35,7 +35,7 @@ jobs:
             - uses: actions/setup-node@v5
               with:
                   node-version: ${{ matrix.node }}
-            - run: pnpm install --frozen-lockfile --ignore-workspace
+            - run: pnpm install --frozen-lockfile
               working-directory: framework
             - run: pnpm install --frozen-lockfile
             - run: pnpm check
@@ -73,7 +73,7 @@ jobs:
             - uses: actions/setup-node@v5
               with:
                   node-version: "26.x"
-            - run: pnpm install --frozen-lockfile --ignore-workspace
+            - run: pnpm install --frozen-lockfile
               working-directory: framework
             - run: pnpm install --frozen-lockfile
             # refreshDatabase gives each test process a numbered copy of mimar_test (mimar_test_1, …), created when missing.

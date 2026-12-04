@@ -16,7 +16,7 @@ Until Mimar's first release the examples run against the framework's `main` bran
 git clone https://github.com/mimarjs/examples.git
 cd examples
 git clone https://github.com/mimarjs/framework.git framework
-pnpm --dir framework install --ignore-workspace
+pnpm --dir framework install
 pnpm install
 pnpm test
 ```
