@@ -2,10 +2,11 @@
 
 Small applications built with [Mimar](https://github.com/mimarjs/framework), each with its own tests. They show a feature at work in a complete application, and their tests check the framework end to end.
 
-| Example                | Shows                                                                                     |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| [hello](hello)         | A JSON API: routing, middleware, configuration, a service provider, a console command     |
-| [guestbook](guestbook) | Server-rendered forms: validation, sessions, flash messages, uploads, CSRF, rate limiting |
+| Example                | Shows                                                                                                                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [hello](hello)         | A JSON API: routing, middleware, configuration, a service provider, a console command                                                                                                             |
+| [guestbook](guestbook) | Server-rendered forms: validation, sessions, flash messages, uploads, CSRF, rate limiting                                                                                                         |
+| [blog](blog)           | A database application: models and relationships, migrations, factories and seeders, pagination, database sessions, a Kysely report; pages and a JSON API, tested on SQLite, PostgreSQL and MySQL |
 
 ## Running them
 
@@ -29,6 +30,23 @@ cd hello
 cp .env.example .env
 node --conditions=mimar-source main.ts key:generate
 node --conditions=mimar-source main.ts serve
+```
+
+The blog needs its tables first, and some posts to show:
+
+```bash
+cd blog
+cp .env.example .env
+node --conditions=mimar-source main.ts key:generate
+node --conditions=mimar-source main.ts migrate
+node --conditions=mimar-source main.ts db:seed
+node --conditions=mimar-source main.ts serve
+```
+
+It uses SQLite in `database/database.sqlite`. For PostgreSQL or MySQL, set `DATABASE_URL` in `.env`. Its tests run on SQLite in memory; with `DATABASE_URL` set they run on that server, in copies of the database named `<database>_1`, `<database>_2`, …:
+
+```bash
+DATABASE_URL=postgres://user:password@127.0.0.1:5432/blog_test pnpm --dir blog test
 ```
 
 `pnpm check` runs Biome and type-checks every example.

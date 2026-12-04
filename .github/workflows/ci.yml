@@ -40,3 +40,50 @@ jobs:
             - run: pnpm install --frozen-lockfile
             - run: pnpm check
             - run: pnpm test
+
+    # The blog's suite again on PostgreSQL and MySQL (the job above runs it on SQLite in memory).
+    databases:
+        name: Blog on PostgreSQL and MySQL
+        runs-on: ubuntu-latest
+        services:
+            postgres:
+                image: postgres:17
+                env:
+                    POSTGRES_USER: mimar
+                    POSTGRES_PASSWORD: mimar
+                    POSTGRES_DB: mimar_test
+                ports: ["55432:5432"]
+                options: --health-cmd "pg_isready -U mimar" --health-interval 2s --health-retries 30
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: mimar
+                    MYSQL_DATABASE: mimar_test
+                    MYSQL_USER: mimar
+                    MYSQL_PASSWORD: mimar
+                ports: ["53306:3306"]
+                options: --health-cmd "mysqladmin ping -h 127.0.0.1 -pmimar" --health-interval 2s --health-retries 30
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/checkout@v5
+              with:
+                  repository: mimarjs/framework
+                  path: framework
+            - uses: pnpm/action-setup@v4
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: "26.x"
+            - run: pnpm install --frozen-lockfile --ignore-workspace
+              working-directory: framework
+            - run: pnpm install --frozen-lockfile
+            # refreshDatabase gives each test process a numbered copy of mimar_test (mimar_test_1, …), created when missing.
+            - name: Let the mimar user create the test database copies
+              run: mysql -h 127.0.0.1 -P 53306 -u root -pmimar -e 'GRANT ALL PRIVILEGES ON `mimar\_test%`.* TO `mimar`@`%`'
+            - name: Test on PostgreSQL
+              run: pnpm --dir blog test
+              env:
+                  DATABASE_URL: postgres://mimar:mimar@127.0.0.1:55432/mimar_test
+            - name: Test on MySQL
+              run: pnpm --dir blog test
+              env:
+                  DATABASE_URL: mysql://mimar:mimar@127.0.0.1:53306/mimar_test

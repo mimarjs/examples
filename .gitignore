@@ -9,5 +9,7 @@ node_modules/
 .env.*
 !.env.example
 
-# Files an application writes at run time (sessions, the maintenance flag, uploads)
+# Files an application writes at run time (sessions, the maintenance flag, uploads, SQLite databases)
 */storage/
+*/database/*.sqlite
+*/database/*.sqlite-*

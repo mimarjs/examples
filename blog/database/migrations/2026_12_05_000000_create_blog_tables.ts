@@ -1,0 +1,44 @@
+import { defineMigration, schema } from 'mimar/schema'
+import { session } from 'mimar/session'
+
+export default defineMigration(async () => {
+    await schema.create('users', (table) => {
+        table.id()
+        table.string('name')
+        table.string('email').unique()
+        table.timestamps()
+    })
+
+    await schema.create('posts', (table) => {
+        table.id()
+        table.foreignId('user_id').constrained().cascadeOnDelete()
+        table.string('title')
+        table.string('slug').unique()
+        table.text('body')
+        table.timestamp('published_at').nullable().index()
+        table.timestamps()
+    })
+
+    await schema.create('comments', (table) => {
+        table.id()
+        table.foreignId('post_id').constrained().cascadeOnDelete()
+        table.string('author_name', 80)
+        table.text('body')
+        table.timestamps()
+    })
+
+    await schema.create('tags', (table) => {
+        table.id()
+        table.string('name', 40)
+        table.string('slug', 40).unique()
+        table.timestamps()
+    })
+
+    await schema.create('posts_tags', (table) => {
+        table.foreignId('post_id').constrained().cascadeOnDelete()
+        table.foreignId('tag_id').constrained().cascadeOnDelete()
+        table.primary(['post_id', 'tag_id'])
+    })
+
+    await session.createTable()
+})
