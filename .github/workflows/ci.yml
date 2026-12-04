@@ -1,0 +1,42 @@
+name: CI
+
+# The examples run against the framework's main branch until the first release; after it, against the published
+# version. The daily run catches a framework change that breaks an example.
+on:
+    push:
+        branches: [main]
+    pull_request:
+    schedule:
+        - cron: "0 5 * * *"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    test:
+        name: Check and test (Node ${{ matrix.node }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                node: ["26.14.0", "26.x"]
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/checkout@v5
+              with:
+                  repository: mimarjs/framework
+                  path: framework
+            - uses: pnpm/action-setup@v4
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: ${{ matrix.node }}
+            - run: pnpm install --frozen-lockfile --ignore-workspace
+              working-directory: framework
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm check
+            - run: pnpm test

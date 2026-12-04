@@ -19,6 +19,6 @@
         "typecheck": "tsc --noEmit -p tsconfig.json"
     },
     "dependencies": {
-        "mimar": "workspace:*"
+        "mimar": "link:../framework"
     }
 }

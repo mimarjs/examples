@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+
+# The framework checkout the examples run against (see README.md)
+/framework
+
+# Environment files (examples are committed)
+.env
+.env.*
+!.env.example
+
+# Files an application writes at run time (sessions, the maintenance flag, uploads)
+*/storage/
