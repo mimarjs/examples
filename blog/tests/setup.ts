@@ -10,5 +10,7 @@ export const test = defineTests(app, {
     env: {
         LOG_CHANNEL: 'null',
         SESSION_DRIVER: 'database',
+        // The cheapest hashing, for speed: the factories hash a password for every user.
+        HASH_COST: 'low',
     },
 })

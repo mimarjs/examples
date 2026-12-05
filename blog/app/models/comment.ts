@@ -1,15 +1,16 @@
 import { belongsTo, column, Model } from 'mimar/model'
 import { Post } from 'app/models/post'
+import { User } from 'app/models/user'
 
-/** A reader's comment. Until readers can sign in, a comment carries the name its writer typed. */
+/** A signed-in reader's comment under a post. */
 export class Comment extends Model('comments', {
     id: column.id(),
     postId: column.foreignId(),
-    authorName: column.string(),
+    userId: column.foreignId(),
     body: column.text(),
     ...column.timestamps(),
 }) {
     override relations() {
-        return { post: belongsTo(() => Post) }
+        return { post: belongsTo(() => Post), author: belongsTo(() => User, { foreignKey: 'userId' }) }
     }
 }

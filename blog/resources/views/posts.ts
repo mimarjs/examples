@@ -1,21 +1,19 @@
+import { auth } from 'mimar/auth'
 import type { Loaded, Paginator } from 'mimar/model'
 import { route } from 'mimar/routing'
 import { csrfField, errors, type Html, html, methodField, old } from 'mimar/view'
+import * as emailVerification from 'app/http/handlers/auth/email-verification'
+import * as login from 'app/http/handlers/auth/login'
 import * as authors from 'app/http/handlers/authors'
 import * as comments from 'app/http/handlers/comments'
 import * as posts from 'app/http/handlers/posts'
 import * as tags from 'app/http/handlers/tags'
 import type { Post } from 'app/models/post'
-import type { User } from 'app/models/user'
+import { date, error, field, status } from './components.ts'
 import { layout } from './layout.ts'
 
 /** A post in a list: its author and tags loaded, and how many comments it has. */
 export type PostCard = Loaded<Post, 'author' | 'tags'> & { commentsCount: number }
-
-function date(instant: Temporal.Instant | null): Html {
-    if (instant === null) return html`<span>Draft</span>`
-    return html`<time datetime="${instant.toString()}">${instant.toZonedDateTimeISO('UTC').toPlainDate().toString()}</time>`
-}
 
 function tagList(post: Loaded<Post, 'tags'>): Html | null {
     if (post.tags.length === 0) return null
@@ -47,10 +45,6 @@ function pages(paginator: Paginator<unknown>): Html | null {
     )}</nav>`
 }
 
-function status(message: string | undefined): Html | null {
-    return message === undefined ? null : html`<p class="status" role="status">${message}</p>`
-}
-
 export function index(page: { heading: string; posts: Paginator<PostCard>; status?: string | undefined }): Html {
     return layout(html`<h1>${page.heading}</h1>
         ${status(page.status)}
@@ -58,55 +52,62 @@ export function index(page: { heading: string; posts: Paginator<PostCard>; statu
         ${pages(page.posts)}`)
 }
 
-export function show(post: Loaded<Post, 'author' | 'tags' | 'comments'>, message: string | undefined): Html {
+/** What the post page shows: the post, whether the user may edit it, and which comments they may delete. */
+export interface PostPage {
+    readonly post: Loaded<Post, 'author' | 'tags' | 'comments.author'>
+    readonly canEdit: boolean
+    readonly deletable: ReadonlySet<number>
+    readonly status?: string | undefined
+}
+
+export function show({ post, canEdit, deletable, status: message }: PostPage): Html {
     return layout(html`<article>
             <h1>${post.title}</h1>
             ${byline(post)}
             ${tagList(post)}
             ${post.body.split(/\n{2,}/).map((paragraph) => html`<p>${paragraph}</p>`)}
-            <p class="meta"><a href="${route(posts.edit, { post })}">Edit this post</a></p>
+            ${canEdit ? html`<p class="meta"><a href="${route(posts.edit, { post })}">Edit this post</a></p>` : null}
         </article>
         ${status(message)}
         <section id="comments">
             <h2>${post.comments.length === 0 ? 'No comments yet' : `Comments (${post.comments.length})`}</h2>
             ${post.comments.map(
                 (comment) => html`<article>
-                    <p class="meta"><strong>${comment.authorName}</strong> · ${date(comment.createdAt)}</p>
+                    <p class="meta"><strong>${comment.author.name}</strong> · ${date(comment.createdAt)}${
+                        deletable.has(comment.id)
+                            ? html`<form class="inline" method="post" action="${route(comments.destroy, { post, comment })}">
+                                ${csrfField()}
+                                ${methodField('DELETE')}
+                                <button>Delete</button>
+                            </form>`
+                            : null
+                    }</p>
                     <p>${comment.body}</p>
                 </article>`,
             )}
-            <form method="post" action="${route(comments.store, { post })}" novalidate>
-                ${csrfField()}
-                <label for="authorName">Your name</label>
-                <input ${field('authorName')} value="${old('authorName', '')}" maxlength="80" required>
-                ${error('authorName')}
-                <label for="body">Comment</label>
-                <textarea ${field('body')} rows="4" required>${old('body', '')}</textarea>
-                ${error('body')}
-                <button>Add comment</button>
-            </form>
+            ${post.isPublished() ? commentForm(post) : null}
         </section>`)
 }
 
-/** The attributes every field shares: its name, and whether the last submission got it wrong. */
-function field(name: string) {
-    return {
-        id: name,
-        name,
-        'aria-invalid': errors.has(name) ? 'true' : false,
-        'aria-describedby': errors.has(name) ? `${name}-error` : false,
+/** The comment form for a verified user; a guest or an unverified user is told what to do first. */
+function commentForm(post: Post): Html {
+    const user = auth.user()
+    if (user === null) return html`<p><a href="${route(login.create)}">Sign in</a> to comment.</p>`
+    if (!user.hasVerifiedEmail()) {
+        return html`<p><a href="${route(emailVerification.notice)}">Verify your email address</a> to comment.</p>`
     }
-}
-
-function error(name: string): Html | null {
-    const message = errors.first(name)
-    return message === null ? null : html`<p class="error" id="${name}-error">${message}</p>`
+    return html`<form method="post" action="${route(comments.store, { post })}" novalidate>
+                ${csrfField()}
+                <label for="body">Comment as ${user.name}</label>
+                <textarea ${field('body')} rows="4" required>${old('body', '')}</textarea>
+                ${error('body')}
+                <button>Add comment</button>
+            </form>`
 }
 
 /** The form for a new post (`post` null) or an existing one. */
-export function form(post: Loaded<Post, 'tags'> | null, writers: readonly User[], message?: string): Html {
+export function form(post: Loaded<Post, 'tags'> | null, message?: string): Html {
     const value = (name: string, current: string) => old(name, current)
-    const authorId = Number(old('authorId', post === null ? '' : String(post.userId)))
     const publish = errors.any() ? old('publish', '') !== '' : post === null || post.publishedAt !== null
     return layout(html`<h1>${post === null ? 'New post' : 'Edit post'}</h1>
         ${status(message)}
@@ -119,12 +120,6 @@ export function form(post: Loaded<Post, 'tags'> | null, writers: readonly User[]
             <label for="slug">Slug, the post's address: /posts/<em>slug</em></label>
             <input ${field('slug')} value="${value('slug', post?.slug ?? '')}" maxlength="200" required>
             ${error('slug')}
-            <label for="authorId">Author</label>
-            <select ${field('authorId')} required>
-                <option value="">Choose an author</option>
-                ${writers.map((writer) => html`<option value="${writer.id}"${writer.id === authorId ? html` selected` : null}>${writer.name}</option>`)}
-            </select>
-            ${error('authorId')}
             <label for="body">Text</label>
             <textarea ${field('body')} rows="12" required>${value('body', post?.body ?? '')}</textarea>
             ${error('body')}

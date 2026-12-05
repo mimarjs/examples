@@ -6,6 +6,20 @@ export default defineMigration(async () => {
         table.id()
         table.string('name')
         table.string('email').unique()
+        table.timestamp('email_verified_at').nullable()
+        table.string('password')
+        table.rememberToken()
+        table.timestamps()
+    })
+
+    // Bearer tokens for the JSON API: the first characters find the row, the hash of the whole token checks it.
+    await schema.create('api_tokens', (table) => {
+        table.id()
+        table.foreignId('user_id').constrained().cascadeOnDelete()
+        table.string('name', 80)
+        table.string('prefix', 12).unique()
+        table.string('hash', 64)
+        table.timestamp('last_used_at').nullable()
         table.timestamps()
     })
 
@@ -22,7 +36,7 @@ export default defineMigration(async () => {
     await schema.create('comments', (table) => {
         table.id()
         table.foreignId('post_id').constrained().cascadeOnDelete()
-        table.string('author_name', 80)
+        table.foreignId('user_id').constrained().cascadeOnDelete()
         table.text('body')
         table.timestamps()
     })

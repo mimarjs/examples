@@ -1,10 +1,12 @@
-import { anyone, input, v } from 'mimar/validation'
+import { can } from 'mimar/auth'
+import { authenticated, input, v } from 'mimar/validation'
 import { Post } from 'app/models/post'
-import { User } from 'app/models/user'
+import { PostPolicy } from 'app/policies/post-policy'
 
 /**
- * What the post form and `POST /api/posts` send. When a post is edited its own slug is not taken, so the input is made
- * for the post: `savePost(post)`, or `savePost(null)` for a new one. Anyone may write until authentication arrives.
+ * What the post form and `POST /api/posts` send. The author is whoever is signed in, never a field. When a post is edited
+ * its own slug is not taken, so the input is made for the post: `savePost(post)`, or `savePost(null)` for a new one. Only
+ * the author may send it for an existing post; the handlers call authorize() first, so another user's draft is a 404.
  */
 export function savePost(post: Post | null) {
     return input({
@@ -17,10 +19,9 @@ export function savePost(post: Post | null) {
             .message({ regex: 'The slug may hold lowercase letters, digits and single dashes.' })
             .unique(Post, 'slug', post === null ? {} : { ignore: post }),
         body: v.string().required().max(20_000),
-        authorId: v.number().required().integer().exists(User).label('author'),
         tags: v.string().max(300),
         publish: v.boolean(),
-    }).authorize(anyone)
+    }).authorize(post === null ? authenticated : () => can(PostPolicy.update, post))
 }
 
 export type SavedPost = Awaited<ReturnType<ReturnType<typeof savePost>['validate']>>

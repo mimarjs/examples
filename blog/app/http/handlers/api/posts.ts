@@ -1,9 +1,11 @@
+import { authorize } from 'mimar/auth'
 import { created, type HttpRequest, json, noContent } from 'mimar/http'
 import { route } from 'mimar/routing'
 import { v } from 'mimar/validation'
 import { save } from 'app/http/handlers/posts'
 import { savePost } from 'app/http/inputs/post'
 import { Post, published, taggedWith } from 'app/models/post'
+import { PostPolicy } from 'app/policies/post-policy'
 
 /** `GET /api/posts?tag=node&author=3&page=2`: published posts, 15 to a page, with their author, tags and comment count. */
 export async function index(request: HttpRequest) {
@@ -24,22 +26,25 @@ export async function show(request: HttpRequest<{ post: string }>) {
     return json({ data: post })
 }
 
-/** Creates a post: 201 with the post and its address, or 422 with the errors by field. */
+/** Creates a post by the token's user: 201 with the post and its address, or 422 with the errors by field. */
 export async function store(request: HttpRequest) {
     const post = await save(null, await request.validate(savePost(null)))
     await post.load('author', 'tags')
     return created({ data: post }, route(show, { post }))
 }
 
-/** Replaces a post's fields; drafts can be edited too. */
+/** Replaces the fields of one of the user's posts, drafts too. Another user's draft is a 404, their published post a 403. */
 export async function update(request: HttpRequest<{ post: string }>) {
     const post = await Post.fromRoute(request, 'post')
+    await authorize(PostPolicy.update, post)
     await save(post, await request.validate(savePost(post)))
     await post.load('author', 'tags')
     return json({ data: post })
 }
 
 export async function destroy(request: HttpRequest<{ post: string }>) {
-    await (await Post.fromRoute(request, 'post')).delete()
+    const post = await Post.fromRoute(request, 'post')
+    await authorize(PostPolicy.delete, post)
+    await post.delete()
     return noContent()
 }

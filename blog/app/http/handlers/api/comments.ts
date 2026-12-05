@@ -1,15 +1,28 @@
-import { created, type HttpRequest, json } from 'mimar/http'
+import { auth, authorize } from 'mimar/auth'
+import { created, type HttpRequest, json, noContent } from 'mimar/http'
 import { AddComment } from 'app/http/inputs/comment'
 import { Post, published } from 'app/models/post'
+import { CommentPolicy } from 'app/policies/comment-policy'
 
-/** A published post's comments, oldest first, 20 to a page. */
+/** A published post's comments, oldest first, 20 to a page, each with its writer. */
 export async function index(request: HttpRequest<{ post: string }>) {
     const post = await Post.query().scope(published).fromRoute(request, 'post')
-    return json(await post.related('comments').oldest().paginate(20))
+    return json(await post.related('comments').with('author').oldest().paginate(20))
 }
 
 export async function store(request: HttpRequest<{ post: string }>) {
     const post = await Post.query().scope(published).fromRoute(request, 'post')
-    const comment = await post.related('comments').create(await request.validate(AddComment))
+    const form = await request.validate(AddComment)
+    const comment = await post.related('comments').create({ ...form, userId: auth.userOrFail().id })
+    await comment.load('author')
     return created({ data: comment })
+}
+
+/** Deletes a comment: its writer may, and so may the post's author. */
+export async function destroy(request: HttpRequest<{ post: string; comment: string }>) {
+    const post = await Post.query().scope(published).fromRoute(request, 'post')
+    const comment = await post.related('comments').fromRoute(request, 'comment')
+    await authorize(CommentPolicy.delete, comment, post)
+    await comment.delete()
+    return noContent()
 }

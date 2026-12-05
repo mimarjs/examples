@@ -1,6 +1,24 @@
+import { auth } from 'mimar/auth'
 import { route } from 'mimar/routing'
-import { type Html, head, html } from 'mimar/view'
+import { csrfField, type Html, head, html } from 'mimar/view'
+import * as login from 'app/http/handlers/auth/login'
+import * as register from 'app/http/handlers/auth/register'
 import * as posts from 'app/http/handlers/posts'
+import * as settings from 'app/http/handlers/settings'
+
+/** What the header offers: signing up and in to a guest; writing, their posts, settings and signing out to a user. */
+function nav(): Html {
+    const user = auth.user()
+    if (user === null) {
+        return html`<nav><a href="${route(login.create)}">Sign in</a><a href="${route(register.create)}">Register</a></nav>`
+    }
+    return html`<nav>
+                <a href="${route(posts.create)}">Write a post</a>
+                <a href="${route(posts.mine)}">Your posts</a>
+                <a href="${route(settings.show)}">${user.name}</a>
+                <form method="post" action="${route(login.destroy)}">${csrfField()}<button>Sign out</button></form>
+            </nav>`
+}
 
 /** The page around every view: the head tags set by the handler, a header, and the body. */
 export function layout(body: Html): Html {
@@ -15,6 +33,12 @@ export function layout(body: Html): Html {
             header, main { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
             header { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.5rem; font-family: system-ui, sans-serif; }
             header a { color: inherit; text-decoration: none; font-weight: 700; }
+            header nav { display: flex; gap: 1rem; align-items: baseline; }
+            header nav a, header nav button { font: 600 15px system-ui, sans-serif; }
+            header nav form, header nav button { margin: 0; }
+            .inline { display: inline; }
+            .inline button { margin: 0 0 0 0.5rem; padding: 0 0.5rem; font: 13px system-ui, sans-serif; }
+            code { background: #f1ede4; padding: 0.15rem 0.35rem; word-break: break-all; }
             article { border-bottom: 1px solid #e5e0d5; padding: 1.25rem 0; }
             .meta, .tags, nav[aria-label="Pages"] { font: 14px system-ui, sans-serif; color: #666; }
             .tags a { margin-right: 0.5rem; }
@@ -31,7 +55,7 @@ export function layout(body: Html): Html {
     <body>
         <header>
             <a href="${route(posts.index)}">The blog</a>
-            <a href="${route(posts.create)}">Write a post</a>
+            ${nav()}
         </header>
         <main>${body}</main>
     </body>
