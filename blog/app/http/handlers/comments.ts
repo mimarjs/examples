@@ -2,16 +2,18 @@ import { auth, authorize } from 'mimar/auth'
 import type { HttpRequest } from 'mimar/http'
 import { redirectRoute } from 'mimar/routing'
 import { AddComment } from 'app/http/inputs/comment'
+import { NotifyAuthor } from 'app/jobs/notify-author'
 import { Post, published } from 'app/models/post'
 import { CommentPolicy } from 'app/policies/comment-policy'
 import { PostPolicy } from 'app/policies/post-policy'
 import * as posts from './posts.ts'
 
-/** Adds the signed-in user's comment under a published post. */
+/** Adds the signed-in user's comment under a published post, and has a worker tell the post's author. */
 export async function store(request: HttpRequest<{ post: string }>) {
     const post = await Post.query().scope(published).fromRoute(request, 'post')
     const form = await request.validate(AddComment)
-    await post.related('comments').create({ ...form, userId: auth.userOrFail().id })
+    const comment = await post.related('comments').create({ ...form, userId: auth.userOrFail().id })
+    await NotifyAuthor.dispatch({ commentId: comment.id })
     return redirectRoute(posts.show, { post }).with('status', 'Thank you for your comment.')
 }
 

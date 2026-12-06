@@ -1,6 +1,7 @@
 import { auth, authorize } from 'mimar/auth'
 import { created, type HttpRequest, json, noContent } from 'mimar/http'
 import { AddComment } from 'app/http/inputs/comment'
+import { NotifyAuthor } from 'app/jobs/notify-author'
 import { Post, published } from 'app/models/post'
 import { CommentPolicy } from 'app/policies/comment-policy'
 
@@ -14,6 +15,7 @@ export async function store(request: HttpRequest<{ post: string }>) {
     const post = await Post.query().scope(published).fromRoute(request, 'post')
     const form = await request.validate(AddComment)
     const comment = await post.related('comments').create({ ...form, userId: auth.userOrFail().id })
+    await NotifyAuthor.dispatch({ commentId: comment.id })
     await comment.load('author')
     return created({ data: comment })
 }
