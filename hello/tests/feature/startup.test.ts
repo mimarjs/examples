@@ -22,7 +22,7 @@ test('a broken environment prints every startup problem at once', () => {
             '  1. APP_DEBUG is "maybe", which is not true or false. Use true or false (1/0, yes/no and on/off also work).',
             '  2. SERVER_PORT is "eighty", which is not a number.',
             '  3. LOG_CHANNEL names the channel "papertrail", which is not registered. The channels are: stderr, stdout, daily and null.',
-            '  4. APP_KEY is missing. Generate one with: mimar key:generate',
+            '  4. APP_KEY is missing. Generate one with: npx mimar key:generate',
             '',
         ].join('\n'),
     )
