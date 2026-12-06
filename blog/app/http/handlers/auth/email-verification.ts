@@ -1,8 +1,8 @@
-import { auth, verification } from 'mimar/auth'
-import { back, type HttpRequest, view } from 'mimar/http'
-import { redirectRoute } from 'mimar/routing'
-import { flash } from 'mimar/session'
-import { head } from 'mimar/view'
+import { auth, verification } from 'mimarjs/auth'
+import { back, type HttpRequest, view } from 'mimarjs/http'
+import { redirectRoute } from 'mimarjs/routing'
+import { flash } from 'mimarjs/session'
+import { head } from 'mimarjs/view'
 import * as pages from 'app/resources/views/auth.ts'
 import * as posts from '../posts.ts'
 

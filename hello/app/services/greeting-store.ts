@@ -1,4 +1,4 @@
-import { abort } from 'mimar'
+import { abort } from 'mimarjs'
 
 export interface Greeting {
     readonly id: number

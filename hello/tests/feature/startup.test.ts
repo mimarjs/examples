@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { generateKey } from 'mimar/crypt'
+import { generateKey } from 'mimarjs/crypt'
 
 const root = join(import.meta.dirname, '..', '..')
 const main = join(root, 'main.ts')

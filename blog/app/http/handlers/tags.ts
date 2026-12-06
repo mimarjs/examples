@@ -1,5 +1,5 @@
-import { type HttpRequest, view } from 'mimar/http'
-import { head } from 'mimar/view'
+import { type HttpRequest, view } from 'mimarjs/http'
+import { head } from 'mimarjs/view'
 import { Post, published, taggedWith } from 'app/models/post'
 import { Tag } from 'app/models/tag'
 import * as pages from 'app/resources/views/posts.ts'

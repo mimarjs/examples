@@ -1,5 +1,5 @@
-import { cache } from 'mimar/cache'
-import { listen } from 'mimar/events'
+import { cache } from 'mimarjs/cache'
+import { listen } from 'mimarjs/events'
 import { Comment } from 'app/models/comment'
 import { Post } from 'app/models/post'
 

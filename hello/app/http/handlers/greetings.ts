@@ -1,6 +1,6 @@
-import { abort, now, resolve } from 'mimar'
-import { created, type HttpRequest, json, noContent } from 'mimar/http'
-import { route } from 'mimar/routing'
+import { abort, now, resolve } from 'mimarjs'
+import { created, type HttpRequest, json, noContent } from 'mimarjs/http'
+import { route } from 'mimarjs/routing'
 import { GreetingStore } from 'app/services/greeting-store'
 
 export function index(_request: HttpRequest) {

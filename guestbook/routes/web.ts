@@ -1,5 +1,5 @@
-import { throttle } from 'mimar/http'
-import type { Router } from 'mimar/routing'
+import { throttle } from 'mimarjs/http'
+import type { Router } from 'mimarjs/routing'
 import * as guestbook from 'app/http/handlers/guestbook'
 
 export default (route: Router) => {

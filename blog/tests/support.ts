@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { type MailFake, ResetPasswordMail, VerifyEmailMail } from 'mimar/mail'
-import type { TestApplication } from 'mimar/testing'
+import { type MailFake, ResetPasswordMail, VerifyEmailMail } from 'mimarjs/mail'
+import type { TestApplication } from 'mimarjs/testing'
 
 /** A URL's path and query, to request it from the test client. */
 function local(url: string): string {

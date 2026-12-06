@@ -1,4 +1,4 @@
-import { authenticated, input, v } from 'mimar/validation'
+import { authenticated, input, v } from 'mimarjs/validation'
 
 /** A comment under a post, by the signed-in user. */
 export const AddComment = input({

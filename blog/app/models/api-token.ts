@@ -1,6 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
-import { now } from 'mimar'
-import { belongsTo, column, Model } from 'mimar/model'
+import { now } from 'mimarjs'
+import { belongsTo, column, Model } from 'mimarjs/model'
 import { User } from 'app/models/user'
 
 function digest(text: string): string {

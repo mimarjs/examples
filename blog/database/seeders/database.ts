@@ -1,4 +1,4 @@
-import { defineSeeder } from 'mimar/factory'
+import { defineSeeder } from 'mimarjs/factory'
 import { comments } from 'app/database/factories/comment'
 import { posts } from 'app/database/factories/post'
 import { tags } from 'app/database/factories/tag'

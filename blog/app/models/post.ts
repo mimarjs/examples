@@ -1,5 +1,5 @@
-import { belongsTo, belongsToMany, column, hasMany, Model, type Query } from 'mimar/model'
-import { now } from 'mimar'
+import { belongsTo, belongsToMany, column, hasMany, Model, type Query } from 'mimarjs/model'
+import { now } from 'mimarjs'
 import { Comment } from 'app/models/comment'
 import { Tag } from 'app/models/tag'
 import { User } from 'app/models/user'

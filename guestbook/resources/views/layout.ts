@@ -1,4 +1,4 @@
-import { type Html, head, html } from 'mimar/view'
+import { type Html, head, html } from 'mimarjs/view'
 
 /** The page around every view: the head tags set by the route and the handler, and the body. */
 export function layout(body: Html): Html {

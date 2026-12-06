@@ -1,5 +1,5 @@
-import { can } from 'mimar/auth'
-import { authenticated, input, v } from 'mimar/validation'
+import { can } from 'mimarjs/auth'
+import { authenticated, input, v } from 'mimarjs/validation'
 import { Post } from 'app/models/post'
 import { PostPolicy } from 'app/policies/post-policy'
 

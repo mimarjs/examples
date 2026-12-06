@@ -1,9 +1,9 @@
 // Registration, signing in and out, password reset and email verification, through the pages a browser uses.
 import assert from 'node:assert/strict'
-import { AuthManager } from 'mimar/auth'
-import { Password } from 'mimar/hash'
-import { mail, ResetPasswordMail, VerifyEmailMail } from 'mimar/mail'
-import { TestApplication } from 'mimar/testing'
+import { AuthManager } from 'mimarjs/auth'
+import { Password } from 'mimarjs/hash'
+import { mail, ResetPasswordMail, VerifyEmailMail } from 'mimarjs/mail'
+import { TestApplication } from 'mimarjs/testing'
 import { users } from 'app/database/factories/user'
 import { User } from 'app/models/user'
 import { test } from 'app/tests/setup'

@@ -1,4 +1,4 @@
-import { anyone, input, v } from 'mimar/validation'
+import { anyone, input, v } from 'mimarjs/validation'
 import { User } from 'app/models/user'
 
 /** Addresses are kept in lowercase, so Ada@Example.com and ada@example.com are one account. */

@@ -1,4 +1,4 @@
-import { errors, type Html, html } from 'mimar/view'
+import { errors, type Html, html } from 'mimarjs/view'
 
 /** The attributes every field shares: its name, and whether the last submission got it wrong. */
 export function field(name: string) {

@@ -21,7 +21,7 @@
     },
     "dependencies": {
         "kysely": "^0.29.9",
-        "mimar": "link:../framework",
+        "mimarjs": "link:../framework",
         "mysql2": "^3.26.1",
         "pg": "^8.23.1"
     }

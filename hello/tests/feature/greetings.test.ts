@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { route } from 'mimar/routing'
+import { route } from 'mimarjs/routing'
 import * as greetings from 'app/http/handlers/greetings'
 import { test } from 'app/tests/setup'
 

@@ -1,4 +1,4 @@
-import { column, hasMany, Model } from 'mimar/model'
+import { column, hasMany, Model } from 'mimarjs/model'
 import { ApiToken } from 'app/models/api-token'
 import { Comment } from 'app/models/comment'
 import { Post } from 'app/models/post'
@@ -23,7 +23,7 @@ export class User extends Model('users', {
 }
 
 // auth.user() and the policies' users are this model.
-declare module 'mimar' {
+declare module 'mimarjs' {
     interface Register {
         user: User
     }

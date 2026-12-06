@@ -1,4 +1,4 @@
-import { authenticated, input, v } from 'mimar/validation'
+import { authenticated, input, v } from 'mimarjs/validation'
 
 /** A new API token: its name says where it is used. */
 export const NewApiToken = input({

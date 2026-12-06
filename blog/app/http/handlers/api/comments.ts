@@ -1,5 +1,5 @@
-import { auth, authorize } from 'mimar/auth'
-import { created, type HttpRequest, json, noContent } from 'mimar/http'
+import { auth, authorize } from 'mimarjs/auth'
+import { created, type HttpRequest, json, noContent } from 'mimarjs/http'
 import { AddComment } from 'app/http/inputs/comment'
 import { NotifyAuthor } from 'app/jobs/notify-author'
 import { Post, published } from 'app/models/post'

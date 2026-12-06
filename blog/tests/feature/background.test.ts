@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mail } from 'mimar/mail'
+import { mail } from 'mimarjs/mail'
 import { comments } from 'app/database/factories/comment'
 import { posts } from 'app/database/factories/post'
 import { users } from 'app/database/factories/user'

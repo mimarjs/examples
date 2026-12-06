@@ -1,4 +1,4 @@
-import { defineTests } from 'mimar/testing'
+import { defineTests } from 'mimarjs/testing'
 import { app } from 'app/bootstrap/app'
 
 /**

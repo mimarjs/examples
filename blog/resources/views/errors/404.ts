@@ -1,5 +1,5 @@
-import { route } from 'mimar/routing'
-import { type ErrorPage, html } from 'mimar/view'
+import { route } from 'mimarjs/routing'
+import { type ErrorPage, html } from 'mimarjs/view'
 import * as posts from 'app/http/handlers/posts'
 import { layout } from '../layout.ts'
 

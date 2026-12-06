@@ -1,4 +1,4 @@
-import { authVia } from 'mimar/auth'
+import { authVia } from 'mimarjs/auth'
 import { ApiToken } from 'app/models/api-token'
 
 /** Signs in the user whose API token the request carries (`Authorization: Bearer …`), for that request alone. */
