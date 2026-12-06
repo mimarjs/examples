@@ -1,4 +1,4 @@
-import { belongsTo, column, Model } from 'mimar/model'
+import { belongsTo, column, Model } from 'mimarjs/model'
 import { Post } from 'app/models/post'
 import { User } from 'app/models/user'
 

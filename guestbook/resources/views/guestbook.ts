@@ -1,5 +1,5 @@
-import { route } from 'mimar/routing'
-import { csrfField, errors, type Html, html, old } from 'mimar/view'
+import { route } from 'mimarjs/routing'
+import { csrfField, errors, type Html, html, old } from 'mimarjs/view'
 import * as guestbook from 'app/http/handlers/guestbook'
 import type { Entry } from 'app/services/guestbook'
 import { layout } from './layout.ts'

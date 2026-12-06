@@ -1,5 +1,5 @@
-import { now } from 'mimar'
-import { defineCommand, flag } from 'mimar/console'
+import { now } from 'mimarjs'
+import { defineCommand, flag } from 'mimarjs/console'
 import { Post } from 'app/models/post'
 
 /** Deletes drafts nobody has touched for a while. Scheduled daily in app/console/schedule.ts. */

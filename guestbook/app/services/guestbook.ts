@@ -1,7 +1,7 @@
 import { copyFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { UploadedFile } from 'mimar/http'
-import { random } from 'mimar/str'
+import type { UploadedFile } from 'mimarjs/http'
+import { random } from 'mimarjs/str'
 
 export interface Entry {
     readonly id: number

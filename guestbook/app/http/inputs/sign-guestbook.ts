@@ -1,4 +1,4 @@
-import { anyone, input, v } from 'mimar/validation'
+import { anyone, input, v } from 'mimarjs/validation'
 
 /** What the guestbook form sends. Anyone may sign. */
 export const SignGuestbook = input({

@@ -1,11 +1,11 @@
 name: CI
 
 # The examples run against the framework's main branch until the first release; after it, against the published
-# version. Work on the next branch, and pull requests into it, run against the framework's next branch. The daily run
-# catches a framework change that breaks an example.
+# version. A change that spans repositories runs against the framework's branch of the same name, when there is one.
+# The daily run catches a framework change that breaks an example.
 on:
     push:
-        branches: [main, next]
+        branches: [main]
     pull_request:
     schedule:
         - cron: "0 5 * * *"
@@ -19,8 +19,23 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
+    refs:
+        name: Branch of the framework
+        runs-on: ubuntu-latest
+        outputs:
+            framework: ${{ steps.refs.outputs.framework }}
+        steps:
+            - id: refs
+              env:
+                  BRANCH: ${{ github.head_ref || github.ref_name }}
+              run: |
+                  if git ls-remote --exit-code --heads https://github.com/mimarjs/framework "$BRANCH" > /dev/null; then
+                      echo "framework=$BRANCH" >> "$GITHUB_OUTPUT"
+                  fi
+
     test:
         name: Check and test (Node ${{ matrix.node }})
+        needs: refs
         runs-on: ubuntu-latest
         strategy:
             fail-fast: false
@@ -31,7 +46,7 @@ jobs:
             - uses: actions/checkout@v5
               with:
                   repository: mimarjs/framework
-                  ref: ${{ (github.base_ref || github.ref_name) == 'next' && 'next' || '' }}
+                  ref: ${{ needs.refs.outputs.framework }}
                   path: framework
             - uses: pnpm/action-setup@v4
             - uses: actions/setup-node@v5
@@ -46,6 +61,7 @@ jobs:
     # The blog's suite again on PostgreSQL and MySQL (the job above runs it on SQLite in memory).
     databases:
         name: Blog on PostgreSQL and MySQL
+        needs: refs
         runs-on: ubuntu-latest
         services:
             postgres:
@@ -70,7 +86,7 @@ jobs:
             - uses: actions/checkout@v5
               with:
                   repository: mimarjs/framework
-                  ref: ${{ (github.base_ref || github.ref_name) == 'next' && 'next' || '' }}
+                  ref: ${{ needs.refs.outputs.framework }}
                   path: framework
             - uses: pnpm/action-setup@v4
             - uses: actions/setup-node@v5

@@ -1,4 +1,4 @@
-import { defineConfig } from 'mimar'
+import { defineConfig } from 'mimarjs'
 
 export const greetings = defineConfig((env) => ({
     /** The word every greeting starts with. */

@@ -1,4 +1,4 @@
-import { config, defineProvider } from 'mimar'
+import { config, defineProvider } from 'mimarjs'
 import { greetings } from 'app/config/greetings'
 import { GreetingStore } from 'app/services/greeting-store'
 

@@ -1,4 +1,4 @@
-import { Application } from 'mimar'
+import { Application } from 'mimarjs'
 import * as emailVerification from 'app/http/handlers/auth/email-verification'
 import * as login from 'app/http/handlers/auth/login'
 import * as posts from 'app/http/handlers/posts'

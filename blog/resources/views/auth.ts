@@ -1,5 +1,5 @@
-import { route } from 'mimar/routing'
-import { csrfField, type Html, html, old } from 'mimar/view'
+import { route } from 'mimarjs/routing'
+import { csrfField, type Html, html, old } from 'mimarjs/view'
 import * as emailVerification from 'app/http/handlers/auth/email-verification'
 import * as login from 'app/http/handlers/auth/login'
 import * as passwordReset from 'app/http/handlers/auth/password-reset'

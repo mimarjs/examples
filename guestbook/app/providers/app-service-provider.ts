@@ -1,4 +1,4 @@
-import { application, defineProvider } from 'mimar'
+import { application, defineProvider } from 'mimarjs'
 import { Guestbook } from 'app/services/guestbook'
 
 export const AppServiceProvider = defineProvider({

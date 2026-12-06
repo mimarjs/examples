@@ -1,5 +1,5 @@
-import { defineFactory } from 'mimar/factory'
-import { Password } from 'mimar/hash'
+import { defineFactory } from 'mimarjs/factory'
+import { Password } from 'mimarjs/hash'
 import { User } from 'app/models/user'
 
 /** Users who verified their address, with the password “password”. `users.state({ emailVerifiedAt: null })` has not. */

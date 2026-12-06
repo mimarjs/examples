@@ -1,5 +1,5 @@
-import { belongsToMany, column, Model } from 'mimar/model'
-import { slug } from 'mimar/str'
+import { belongsToMany, column, Model } from 'mimarjs/model'
+import { slug } from 'mimarjs/str'
 import { Post } from 'app/models/post'
 
 export class Tag extends Model('tags', {

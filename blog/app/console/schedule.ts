@@ -1,4 +1,4 @@
-import { defineSchedule } from 'mimar/schedule'
+import { defineSchedule } from 'mimarjs/schedule'
 import { pruneDrafts } from 'app/console/commands/prune-drafts'
 
 // `npx mimar schedule:run` every minute from cron runs these; `npx mimar schedule:list` shows when.

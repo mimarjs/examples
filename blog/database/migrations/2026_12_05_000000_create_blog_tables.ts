@@ -1,5 +1,5 @@
-import { defineMigration, schema } from 'mimar/schema'
-import { session } from 'mimar/session'
+import { defineMigration, schema } from 'mimarjs/schema'
+import { session } from 'mimarjs/session'
 
 export default defineMigration(async () => {
     await schema.create('users', (table) => {

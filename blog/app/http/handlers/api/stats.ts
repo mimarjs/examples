@@ -1,5 +1,5 @@
-import { type HttpRequest, json } from 'mimar/http'
-import { kysely } from 'mimar/db/kysely'
+import { type HttpRequest, json } from 'mimarjs/http'
+import { kysely } from 'mimarjs/db/kysely'
 
 /** The tables the report reads, as Kysely sees them. */
 interface Database {

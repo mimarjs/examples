@@ -23,7 +23,7 @@ importers:
       kysely:
         specifier: ^0.29.9
         version: 0.29.9
-      mimar:
+      mimarjs:
         specifier: link:../framework
         version: link:../framework
       mysql2:
@@ -35,13 +35,13 @@ importers:
 
   guestbook:
     dependencies:
-      mimar:
+      mimarjs:
         specifier: link:../framework
         version: link:../framework
 
   hello:
     dependencies:
-      mimar:
+      mimarjs:
         specifier: link:../framework
         version: link:../framework
 

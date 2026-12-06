@@ -1,4 +1,4 @@
-import { Application } from 'mimar'
+import { Application } from 'mimarjs'
 import { AppServiceProvider } from 'app/providers/app-service-provider'
 import api from 'app/routes/api'
 

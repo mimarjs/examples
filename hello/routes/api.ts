@@ -1,4 +1,4 @@
-import type { Router } from 'mimar/routing'
+import type { Router } from 'mimarjs/routing'
 import { requireApiKey } from 'app/http/middleware/require-api-key'
 import * as clock from 'app/http/handlers/clock'
 import * as greetings from 'app/http/handlers/greetings'

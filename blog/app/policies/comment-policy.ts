@@ -1,4 +1,4 @@
-import { definePolicy, deny } from 'mimar/auth'
+import { definePolicy, deny } from 'mimarjs/auth'
 import type { Comment } from 'app/models/comment'
 import type { Post } from 'app/models/post'
 import type { User } from 'app/models/user'

@@ -1,5 +1,5 @@
-import { route } from 'mimar/routing'
-import { csrfField, type Html, html, methodField, old } from 'mimar/view'
+import { route } from 'mimarjs/routing'
+import { csrfField, type Html, html, methodField, old } from 'mimarjs/view'
 import * as settings from 'app/http/handlers/settings'
 import type { ApiToken } from 'app/models/api-token'
 import type { User } from 'app/models/user'

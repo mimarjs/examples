@@ -1,4 +1,4 @@
-import { type HttpRequest, json } from 'mimar/http'
+import { type HttpRequest, json } from 'mimarjs/http'
 import { Tag } from 'app/models/tag'
 
 /** Every tag, with how many posts carry it. */

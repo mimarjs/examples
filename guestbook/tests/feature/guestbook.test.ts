@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { generateKey } from 'mimar/crypt'
-import { createTestApp, fakeFile } from 'mimar/testing'
+import { generateKey } from 'mimarjs/crypt'
+import { createTestApp, fakeFile } from 'mimarjs/testing'
 import { app as application } from 'app/bootstrap/app'
 import { test } from 'app/tests/setup'
 

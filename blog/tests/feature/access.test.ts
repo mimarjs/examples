@@ -8,7 +8,7 @@ import { ApiToken } from 'app/models/api-token'
 import type { Comment } from 'app/models/comment'
 import { Post } from 'app/models/post'
 import type { User } from 'app/models/user'
-import type { TestApplication } from 'mimar/testing'
+import type { TestApplication } from 'mimarjs/testing'
 import { test } from 'app/tests/setup'
 import { signIn } from 'app/tests/support'
 

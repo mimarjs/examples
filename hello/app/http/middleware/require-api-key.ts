@@ -1,5 +1,5 @@
-import { abort, config } from 'mimar'
-import { defineMiddleware } from 'mimar/http'
+import { abort, config } from 'mimarjs'
+import { defineMiddleware } from 'mimarjs/http'
 import { greetings } from 'app/config/greetings'
 
 /** Lets a request through only when it carries the configured key in X-Api-Key. */

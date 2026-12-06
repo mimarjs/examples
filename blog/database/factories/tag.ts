@@ -1,4 +1,4 @@
-import { defineFactory } from 'mimar/factory'
+import { defineFactory } from 'mimarjs/factory'
 import { Tag } from 'app/models/tag'
 
 export const tags = defineFactory(Tag, (fake) => {

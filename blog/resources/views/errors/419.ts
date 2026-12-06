@@ -1,4 +1,4 @@
-import { type ErrorPage, html } from 'mimar/view'
+import { type ErrorPage, html } from 'mimarjs/view'
 import { layout } from '../layout.ts'
 
 /** A form sent without this site's CSRF token: by another site, or after the session ended. */

@@ -1,4 +1,4 @@
-import { defineFactory } from 'mimar/factory'
+import { defineFactory } from 'mimarjs/factory'
 import { Post } from 'app/models/post'
 
 /** Published posts; `posts.state({ publishedAt: null })` makes drafts. The author comes from the user factory unless given. */

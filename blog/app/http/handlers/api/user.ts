@@ -1,5 +1,5 @@
-import { auth } from 'mimar/auth'
-import { type HttpRequest, json } from 'mimar/http'
+import { auth } from 'mimarjs/auth'
+import { type HttpRequest, json } from 'mimarjs/http'
 
 /** `GET /api/user`: who the token belongs to. The address is shown to its owner only; elsewhere it is hidden. */
 export function show(_request: HttpRequest) {
