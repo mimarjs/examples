@@ -1,10 +1,11 @@
 name: CI
 
 # The examples run against the framework's main branch until the first release; after it, against the published
-# version. The daily run catches a framework change that breaks an example.
+# version. Work on the next branch, and pull requests into it, run against the framework's next branch. The daily run
+# catches a framework change that breaks an example.
 on:
     push:
-        branches: [main]
+        branches: [main, next]
     pull_request:
     schedule:
         - cron: "0 5 * * *"
@@ -30,6 +31,7 @@ jobs:
             - uses: actions/checkout@v5
               with:
                   repository: mimarjs/framework
+                  ref: ${{ (github.base_ref || github.ref_name) == 'next' && 'next' || '' }}
                   path: framework
             - uses: pnpm/action-setup@v4
             - uses: actions/setup-node@v5
@@ -68,6 +70,7 @@ jobs:
             - uses: actions/checkout@v5
               with:
                   repository: mimarjs/framework
+                  ref: ${{ (github.base_ref || github.ref_name) == 'next' && 'next' || '' }}
                   path: framework
             - uses: pnpm/action-setup@v4
             - uses: actions/setup-node@v5
