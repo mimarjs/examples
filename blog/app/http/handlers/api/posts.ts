@@ -1,19 +1,36 @@
 import { authorize } from 'mimar/auth'
+import { cache } from 'mimar/cache'
 import { created, type HttpRequest, json, noContent } from 'mimar/http'
 import { route } from 'mimar/routing'
 import { v } from 'mimar/validation'
 import { save } from 'app/http/handlers/posts'
 import { savePost } from 'app/http/inputs/post'
+import { postListVersion } from 'app/listeners/post-list'
 import { Post, published, taggedWith } from 'app/models/post'
 import { PostPolicy } from 'app/policies/post-policy'
 
-/** `GET /api/posts?tag=node&author=3&page=2`: published posts, 15 to a page, with their author, tags and comment count. */
+/**
+ * `GET /api/posts?tag=node&author=3&page=2`: published posts, 15 to a page, with their author, tags and comment count.
+ * Each page is cached for ten minutes, until a post or a comment changes (app/listeners/post-list.ts). A post
+ * scheduled for later appears when the cached page expires.
+ */
 export async function index(request: HttpRequest) {
-    const filters = await request.query({ tag: v.string().max(40), author: v.number().integer().positive() })
-    let query = Post.query().scope(published).with('author', 'tags').withCount('comments').latest('publishedAt')
-    if (filters.tag !== null) query = query.scope(taggedWith, filters.tag)
-    if (filters.author !== null) query = query.where('userId', filters.author)
-    return json(await query.paginate(15, { query: { tag: filters.tag, author: filters.author } }))
+    const filters = await request.query({
+        tag: v.string().max(40),
+        author: v.number().integer().positive(),
+        page: v.number().integer().positive(),
+    })
+    const version = (await cache.get<number>(postListVersion)) ?? 0
+    const key = `posts:list:${version}:${filters.tag ?? ''}:${filters.author ?? ''}:${filters.page ?? 1}`
+    const page = await cache.remember(key, '10 minutes', async () => {
+        let query = Post.query().scope(published).with('author', 'tags').withCount('comments').latest('publishedAt')
+        if (filters.tag !== null) query = query.scope(taggedWith, filters.tag)
+        if (filters.author !== null) query = query.where('userId', filters.author)
+        const posts = await query.paginate(15, { query: { tag: filters.tag, author: filters.author } })
+        // The cache keeps plain data, not models: the JSON the response carries.
+        return JSON.parse(JSON.stringify(posts)) as unknown
+    })
+    return json(page)
 }
 
 /** One published post with its author, tags and comments. */
