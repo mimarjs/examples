@@ -75,9 +75,12 @@ test('every night at 03:00 the schedule deletes the drafts untouched for 90 days
     app.freezeTime(at('2026-05-01T12:00:00Z'))
     const recent = await app.create(posts, { publishedAt: null })
 
-    assert.deepEqual(await app.runSchedule('2026-06-01T02:00:00Z'), [])
+    // workflow:recover runs every five minutes, beside the nightly tasks.
+    assert.deepEqual(await app.runSchedule('2026-06-01T02:00:00Z'), ['workflow:recover'])
+    assert.deepEqual(await app.runSchedule('2026-06-01T02:01:00Z'), [])
     app.freezeTime(at('2026-06-01T03:00:00Z'))
-    assert.deepEqual(await app.runSchedule(), ['drafts:prune'])
+    assert.deepEqual(await app.runSchedule(), ['drafts:prune', 'workflow:recover'])
+    assert.deepEqual(await app.runSchedule('2026-06-01T03:30:00Z'), ['workflow:recover', 'workflow:prune --hours=168'])
     await app.assertModelMissing(stale)
     await app.assertModelExists(recent)
     await app.assertModelExists(published)

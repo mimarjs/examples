@@ -3,7 +3,9 @@ import { back, type HttpRequest, view } from 'mimarjs/http'
 import { redirectRoute } from 'mimarjs/routing'
 import { flash } from 'mimarjs/session'
 import { head } from 'mimarjs/view'
+import { workflow } from 'mimarjs/workflow'
 import * as pages from 'app/resources/views/auth.ts'
+import { emailVerified } from 'app/workflows/onboard-user'
 import * as posts from '../posts.ts'
 
 /** Where verified() sends a user whose address is not verified yet. */
@@ -22,8 +24,10 @@ export async function send(_request: HttpRequest) {
     return back().with('status', sent ? 'A new link is on its way.' : 'A link went out less than a minute ago: check your inbox.')
 }
 
-/** The page the link opens: it verifies the address, then goes where the user was headed. */
+/** The page the link opens: it verifies the address, moves the user's onboarding on, then goes where they were headed. */
 export async function verify(request: HttpRequest<{ id: string; hash: string }>) {
-    await verification.verify(request)
+    const user = await verification.verify(request)
+    // A link clicked twice resumes the token twice: the run reads the first value, and keeps the second unread.
+    await workflow.resume(emailVerified(user.id), true)
     return auth.redirectIntended(posts.index).with('status', 'Your email address is verified.')
 }
